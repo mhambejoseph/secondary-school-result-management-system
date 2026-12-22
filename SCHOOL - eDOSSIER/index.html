@@ -1,0 +1,954 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School e-Dossier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <h1>School e-Dossier</h1>
+            <p>School Result Management System</p>
+
+            <form id="loginForm">
+                <label>Username</label>
+                <input type="text" id="username"
+                       placeholder="Enter username" required>
+
+                <label>Password</label>
+                <input type="password" id="password"
+                       placeholder="Enter password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+
+            <button type="button" id="openStudentPortal">
+                Check Student Result
+            </button>
+
+            <p class="footer">Offline School Management System</p>
+        </div>
+    </div>
+
+
+
+<!-- STUDENT RESULT CHECKING PORTAL -->
+<div id="studentPortal" class="student-portal" style="display: none;">
+
+    <div class="student-portal-box">
+        <h1>MY SCHOOL</h1>
+        <h2>Student Result Portal</h2>
+        <p>Enter your details below to check your result.</p>
+
+        <form id="studentResultForm">
+
+          
+<label>Admission Number</label>
+<input
+    type="text"
+    id="portalAdmission"
+    placeholder="Enter Admission Number"
+    required
+>
+
+<label for="portalPIN">Result PIN</label>
+<input
+    type="password"
+    id="portalPIN"
+    placeholder="Enter your 6-digit Result PIN"
+    maxlength="6"
+    required
+>
+
+<label>Academic Session</label>
+<input
+    type="text"
+    id="portalSession"
+    placeholder="e.g. 2026/2027"
+    required
+>
+
+            <label>Term</label>
+            <select id="portalTerm" required>
+                <option value="">Choose Term</option>
+                <option value="First Term">First Term</option>
+                <option value="Second Term">Second Term</option>
+                <option value="Third Term">Third Term</option>
+            </select>
+
+            <button type="submit">Check Result</button>
+        </form>
+
+        <div id="portalResult" hidden>
+            <h3>Academic Result</h3>
+            <div id="portalResultDetails"></div>
+
+
+
+
+            <button type="button" id="printStudentResult">
+                Print My Result
+            </button>
+
+
+
+
+        </div>
+
+        <button type="button" id="backToLogin">
+            Back to Login
+        </button>
+    </div>
+
+</div>
+<!-- END STUDENT RESULT PORTAL -->
+
+
+
+    <!-- ADMIN DASHBOARD -->
+    <div class="dashboard" id="dashboardPage">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2>School e-Dossier</h2>
+            <p class="sidebar-subtitle">ADMIN PANEL</p>
+
+            <nav>
+                <button class="nav-link active" data-section="overview">
+                    🏠 Dashboard
+                </button>
+
+                <button class="nav-link" data-section="students">
+                    👨‍🎓 Students
+                </button>
+
+                <button class="nav-link" data-section="teachers">
+                    👨‍🏫 Teachers
+                </button>
+
+                <button class="nav-link" data-section="classes">
+                    🏫 Classes
+                </button>
+
+                <button class="nav-link" data-section="subjects">
+                    📚 Subjects
+                </button>
+
+                <button class="nav-link" data-section="results">
+                    📝 Enter Results
+                </button>
+
+                <button class="nav-link" data-section="reports">
+                    📄 Report Cards
+                </button>
+            </nav>
+
+            <button class="logout-button" id="logoutButton">
+                ↪ Logout
+            </button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                    <p>Welcome to your school management system.</p>
+                </div>
+
+                <div class="admin-profile">
+                    <span>👤</span>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin Account</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- DASHBOARD OVERVIEW -->
+            <section class="content-section" id="overview">
+                <h3>School Statistics</h3>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card blue">
+                        <span>👨‍🎓</span>
+                        <h4>Total Students</h4>
+                        <h2 id="studentCount">0</h2>
+                    </div>
+
+                    <div class="stat-card green">
+                        <span>👨‍🏫</span>
+                        <h4>Total Teachers</h4>
+                        <h2 id="teacherCount">0</h2>
+                    </div>
+
+                    <div class="stat-card orange">
+                        <span>🏫</span>
+                        <h4>Total Classes</h4>
+                        <h2 id="classCount">6</h2>
+                    </div>
+
+                    <div class="stat-card purple">
+                        <span>📚</span>
+                        <h4>Total Subjects</h4>
+                        <h2 id="subjectCount">0</h2>h
+                    </div>
+
+                </div>
+
+                <div class="welcome-panel">
+                    <h3>Welcome to School e-Dossier!</h3>
+                    <p>
+                        Manage students, teachers, examination
+                        results and academic records from one place.
+                    </p>
+                </div>
+
+                <h3 class="quick-heading">Quick Actions</h3>
+
+                <div class="quick-actions">
+                    <button data-section="students">+ Register Student</button>
+                    <button data-section="teachers">+ Add Teacher</button>
+                    <button data-section="results">Enter Results</button>
+                    <button data-section="reports">View Reports</button>
+                </div>
+            </section>
+
+            <!-- OTHER SECTIONS -->
+            
+<section class="content-section" id="students" hidden>
+
+    <div class="section-heading">
+        <div>
+            <h3>Student Management</h3>
+            <p>Register and manage your school's students.</p>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <h3>Register New Student</h3>
+
+        <form id="studentForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Full Name</label>
+                    <input type="text" id="studentName"
+                           placeholder="Enter student's full name" required>
+                </div>
+
+                <div>
+                    <label>Admission Number</label>
+                    <input type="text" id="admissionNumber"
+                           placeholder="e.g. SCH/2026/001" required>
+                </div>
+
+                <div>
+                    <label>Gender</label>
+                    <select id="studentGender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Date of Birth</label>
+                    <input type="date" id="studentDOB" required>
+                </div>
+
+                <div>
+                    <label>Class</label>
+                    <select id="studentClass" required>
+                        <option value="">Select Class</option>
+                        <option value="JSS 1">JSS 1</option>
+                        <option value="JSS 2">JSS 2</option>
+                        <option value="JSS 3">JSS 3</option>
+                        <option value="SS 1">SS 1</option>
+                        <option value="SS 2">SS 2</option>
+                        <option value="SS 3">SS 3</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-button">
+                + Register Student
+            </button>
+
+        </form>
+    </div>
+
+    <div class="table-panel">
+
+        <h3>Registered Students</h3>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Admission No.</th>
+                        <th>Full Name</th>
+                        <th>Gender</th>
+                        <th>Date of Birth</th>
+                        <th>Class</th>
+                        <th>Result PIN</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage">No students registered yet.</p>
+
+    </div>
+
+</section>
+
+            
+<section class="content-section" id="teachers" hidden>
+
+    <div class="section-heading">
+        <div>
+            <h3>Teacher Management</h3>
+            <p>Register and manage your school's teachers.</p>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <h3>Register New Teacher</h3>
+
+        <form id="teacherForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Full Name</label>
+                    <input type="text" id="teacherName"
+                           placeholder="Enter teacher's name" required>
+                </div>
+
+                <div>
+                    <label>Staff ID</label>
+                    <input type="text" id="staffID"
+                           placeholder="e.g. STF/001" required>
+                </div>
+
+                <div>
+                    <label>Gender</label>
+                    <select id="teacherGender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Phone Number</label>
+                    <input type="tel" id="teacherPhone"
+                           placeholder="Enter phone number" required>
+                </div>
+
+                <div>
+                    <label>Assigned Subject</label>
+                    <input type="text" id="teacherSubject"
+                           placeholder="e.g. Mathematics" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-button">
+                + Register Teacher
+            </button>
+
+        </form>
+    </div>
+
+    <div class="table-panel">
+
+        <h3>Registered Teachers</h3>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Staff ID</th>
+                        <th>Full Name</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Subject</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="teacherTableBody"></tbody>
+            </table>
+        </div>
+
+        <p id="teacherEmptyMessage">
+            No teachers registered yet.
+        </p>
+
+    </div>
+
+</section>
+
+
+            
+<section class="content-section" id="classes" hidden>
+
+    <div class="section-heading">
+        <div>
+            <h3>Class Management</h3>
+            <p>Manage classes and assign class teachers.</p>
+        </div>
+    </div>
+
+    <!-- CLASS STATISTICS -->
+    <div class="stats-grid class-stats">
+
+        <div class="stat-card blue">
+            <span>🏫</span>
+            <h4>Total Classes</h4>
+            <h2 id="totalClasses">6</h2>
+        </div>
+
+        <div class="stat-card green">
+            <span>👨‍🎓</span>
+            <h4>Total Students</h4>
+            <h2 id="classStudentTotal">0</h2>
+        </div>
+
+        <div class="stat-card purple">
+            <span>👨‍🏫</span>
+            <h4>Registered Teachers</h4>
+            <h2 id="classTeacherTotal">0</h2>
+        </div>
+
+    </div>
+
+    <!-- ASSIGN CLASS TEACHER -->
+    <div class="form-panel">
+
+        <h3>Assign Class Teacher</h3>
+
+        <form id="classAssignmentForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Select Class</label>
+                    <select id="classSelect" required>
+                        <option value="">Choose Class</option>
+                        <option value="JSS 1">JSS 1</option>
+                        <option value="JSS 2">JSS 2</option>
+                        <option value="JSS 3">JSS 3</option>
+                        <option value="SS 1">SS 1</option>
+                        <option value="SS 2">SS 2</option>
+                        <option value="SS 3">SS 3</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Select Class Teacher</label>
+                    <select id="classTeacher" required>
+                        <option value="">Choose Teacher</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-button">
+                Save Class Assignment
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- CLASS LIST -->
+    <div class="table-panel">
+
+        <h3>School Classes</h3>
+
+        <div class="table-scroll">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Class Name</th>
+                        <th>Number of Students</th>
+                        <th>Class Teacher</th>
+                    </tr>
+                </thead>
+
+                <tbody id="classTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+            
+<section class="content-section" id="subjects" hidden>
+
+    <div class="section-heading">
+        <div>
+            <h3>Subject Management</h3>
+            <p>Add subjects and assign them to classes and teachers.</p>
+        </div>
+    </div>
+
+    <!-- SUBJECT STATISTICS -->
+    <div class="stats-grid">
+
+        <div class="stat-card purple">
+            <span>📚</span>
+            <h4>Total Subjects</h4>
+            <h2 id="subjectTotal">0</h2>
+        </div>
+
+        <div class="stat-card blue">
+            <span>🏫</span>
+            <h4>Total Classes</h4>
+            <h2>6</h2>
+        </div>
+
+    </div>
+
+    <!-- ADD SUBJECT -->
+    <div class="form-panel">
+
+        <h3>Add New Subject</h3>
+
+        <form id="subjectForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Subject Name</label>
+                    <input type="text" id="subjectName"
+                           placeholder="e.g. Mathematics" required>
+                </div>
+
+                <div>
+                    <label>Select Class</label>
+                    <select id="subjectClass" required>
+                        <option value="">Choose Class</option>
+                        <option value="JSS 1">JSS 1</option>
+                        <option value="JSS 2">JSS 2</option>
+                        <option value="JSS 3">JSS 3</option>
+                        <option value="SS 1">SS 1</option>
+                        <option value="SS 2">SS 2</option>
+                        <option value="SS 3">SS 3</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Assign Subject Teacher</label>
+                    <select id="subjectTeacher" required>
+                        <option value="">Choose Teacher</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-button">
+                + Add Subject
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- SUBJECT LIST -->
+    <div class="table-panel">
+
+        <h3>Registered Subjects</h3>
+
+        <div class="table-scroll">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Subject Name</th>
+                        <th>Class</th>
+                        <th>Subject Teacher</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="subjectTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="subjectEmptyMessage">
+            No subjects registered yet.
+        </p>
+
+    </div>
+
+</section>
+
+
+            
+<section class="content-section" id="results" hidden>
+
+    <div class="section-heading">
+        <div>
+            <h3>Examination Result Entry</h3>
+            <p>Enter and manage students' academic results.</p>
+        </div>
+    </div>
+
+    <!-- RESULT ENTRY FORM -->
+    <div class="form-panel">
+
+        <h3>Enter Student Result</h3>
+
+        <form id="resultForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Academic Session</label>
+                    <input type="text" id="resultSession"
+                           value="2026/2027" required>
+                </div>
+
+                <div>
+                    <label>Academic Term</label>
+                    <select id="resultTerm" required>
+                        <option value="">Select Term</option>
+                        <option value="First Term">First Term</option>
+                        <option value="Second Term">Second Term</option>
+                        <option value="Third Term">Third Term</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Select Class</label>
+                    <select id="resultClass" required>
+                        <option value="">Choose Class</option>
+                        <option value="JSS 1">JSS 1</option>
+                        <option value="JSS 2">JSS 2</option>
+                        <option value="JSS 3">JSS 3</option>
+                        <option value="SS 1">SS 1</option>
+                        <option value="SS 2">SS 2</option>
+                        <option value="SS 3">SS 3</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Select Student</label>
+                    <select id="resultStudent" required>
+                        <option value="">Choose Student</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Select Subject</label>
+                    <select id="resultSubject" required>
+                        <option value="">Choose Subject</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Continuous Assessment (CA) / 40</label>
+                    <input type="number" id="caScore"
+                           min="0" max="40" step="0.01"
+                           placeholder="Enter CA score" required>
+                </div>
+
+                <div>
+                    <label>Examination Score / 60</label>
+                    <input type="number" id="examScore"
+                           min="0" max="60" step="0.01"
+                           placeholder="Enter examination score" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-button">
+                + Save Student Result
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- RESULT RECORDS -->
+    <div class="table-panel">
+
+        <h3>Entered Examination Results</h3>
+
+        <div class="table-scroll">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Student</th>
+                        <th>Class</th>
+                        <th>Subject</th>
+                        <th>CA</th>
+                        <th>Exam</th>
+                        <th>Total</th>
+                        <th>Grade</th>
+                        <th>Term</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="resultTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="resultEmptyMessage">
+            No examination results entered yet.
+        </p>
+
+    </div>
+
+
+    <!-- CLASS POSITION AND RANKING -->
+
+    <div class="table-panel ranking-panel">
+
+        <h3>Class Positions and Rankings</h3>
+
+        <p class="ranking-description">
+            Calculate student positions using their examination
+            performance for the selected class, session and term.
+        </p>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Academic Session</label>
+                <input type="text" id="rankingSession"
+                       value="2026/2027">
+            </div>
+
+            <div>
+                <label>Academic Term</label>
+                <select id="rankingTerm">
+                    <option value="First Term">First Term</option>
+                    <option value="Second Term">Second Term</option>
+                    <option value="Third Term">Third Term</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Select Class</label>
+                <select id="rankingClass">
+                    <option value="">Choose Class</option>
+                    <option value="JSS 1">JSS 1</option>
+                    <option value="JSS 2">JSS 2</option>
+                    <option value="JSS 3">JSS 3</option>
+                    <option value="SS 1">SS 1</option>
+                    <option value="SS 2">SS 2</option>
+                    <option value="SS 3">SS 3</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="button" id="calculateRanking"
+                class="save-button">
+            Calculate Class Positions
+        </button>
+
+        <div class="table-scroll ranking-table">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Position</th>
+                        <th>Admission No.</th>
+                        <th>Student Name</th>
+                        <th>Subjects</th>
+                        <th>Total Score</th>
+                        <th>Average</th>
+                        <th>Remark</th>
+                    </tr>
+                </thead>
+
+                <tbody id="rankingTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="rankingEmptyMessage">
+            Select a class and calculate positions.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+
+           
+<section class="content-section" id="reports" hidden>
+
+    <div class="section-heading">
+        <div>
+            <h3>Student Report Cards</h3>
+            <p>Generate and print students' academic reports.</p>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <h3>Select Student Report</h3>
+
+        <form id="reportForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Academic Session</label>
+                    <input type="text" id="reportSession"
+                           value="2026/2027" required>
+                </div>
+
+                <div>
+                    <label>Term</label>
+                    <select id="reportTerm" required>
+                        <option value="First Term">First Term</option>
+                        <option value="Second Term">Second Term</option>
+                        <option value="Third Term">Third Term</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Select Student</label>
+                    <select id="reportStudent" required>
+                        <option value="">Choose Student</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-button">
+                Generate Report Card
+            </button>
+
+        </form>
+    </div>
+
+    <div id="reportOutput" hidden>
+
+        <div class="report-card" id="printableReport">
+
+            <div class="report-header">
+                <h1 id="schoolReportName">MY SCHOOL</h1>
+                <h2>STUDENT ACADEMIC REPORT</h2>
+                <p id="reportSessionDisplay"></p>
+                <p id="reportTermDisplay"></p>
+            </div>
+
+            <hr>
+
+            <div class="report-student-details">
+                <p><strong>Student:</strong>
+                    <span id="reportName"></span>
+                </p>
+
+                <p><strong>Admission Number:</strong>
+                    <span id="reportAdmission"></span>
+                </p>
+
+                <p><strong>Class:</strong>
+                    <span id="reportClassDisplay"></span>
+                </p>
+
+                <p><strong>Gender:</strong>
+                    <span id="reportGender"></span>
+                </p>
+            </div>
+
+            <h3>ACADEMIC PERFORMANCE</h3>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>CA</th>
+                            <th>Exam</th>
+                            <th>Total</th>
+                            <th>Grade</th>
+                            <th>Remark</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportResultBody"></tbody>
+                </table>
+            </div>
+
+            <div class="report-summary">
+
+                <p>Total Score: <strong id="reportTotal"></strong></p>
+
+                <p>Average: <strong id="reportAverage"></strong></p>
+
+                <p>Class Position: <strong id="reportPosition"></strong></p>
+
+                <p>Number of Subjects:
+                    <strong id="reportSubjectCount"></strong>
+                </p>
+
+            </div>
+
+            <div class="report-signatures">
+                <p>Class Teacher's Signature: ______________</p>
+                <p>Principal's Signature: __________________</p>
+            </div>
+
+        </div>
+
+        <button type="button" class="save-button"
+                id="printReportButton">
+            Print Report Card
+        </button>
+
+    </div>
+
+    <p id="reportEmptyMessage" hidden></p>
+
+</section>
+
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

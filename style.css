@@ -843,3 +843,174 @@ th {
         margin: 15mm;
     }
 }
+
+
+/* =================================
+   PROFESSIONAL ANDROID MOBILE DESIGN
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px 14px;
+        position: relative;
+        top: auto;
+        left: auto;
+        bottom: auto;
+    }
+
+    .sidebar h2 {
+        font-size: 22px;
+    }
+
+    .sidebar-subtitle {
+        margin-bottom: 18px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .nav-link {
+        padding: 12px 9px;
+        font-size: 13px;
+        min-width: 0;
+    }
+
+    .logout-button {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .main-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .topbar {
+        padding: 16px;
+        margin-bottom: 18px;
+        border-radius: 9px;
+    }
+
+    .topbar h2 {
+        font-size: 19px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+        min-width: 0;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .stat-card h4 {
+        font-size: 12px;
+    }
+
+    .form-panel,
+    .table-panel,
+    .welcome-panel {
+        width: 100%;
+        padding: 16px;
+        margin-bottom: 16px;
+        box-sizing: border-box;
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        max-width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+    .save-button,
+    .quick-actions button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .quick-actions {
+        flex-direction: column;
+    }
+
+    .table-scroll {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-scroll table {
+        min-width: 650px;
+    }
+
+    .report-card {
+        padding: 14px;
+        overflow-x: auto;
+    }
+
+    .report-student-details {
+        grid-template-columns: 1fr;
+    }
+
+    .report-signatures {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .student-portal-box {
+        padding: 20px 15px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar nav {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .main-content {
+        padding: 9px;
+    }
+
+    .form-panel,
+    .table-panel {
+        padding: 12px;
+    }
+}
